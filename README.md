@@ -1,0 +1,11 @@
+# 近十年國人規律運動趨勢：年齡、性別與疫情前後
+
+給縣市政府體育局處的現況分析簡報，資料年度民國 103–114 年，約 12 分鐘口頭報告。
+
+| 檔案 | 內容 |
+| --- | --- |
+| [`PRD.md`](PRD.md) | PRD 計劃書：背景、目標、範圍、資料規則、15 張投影片內容需求、風險 |
+| [`slides/`](slides/) | 15 張投影片原始檔；用瀏覽器打開 `slides/index.html` 即可瀏覽 |
+| [`.claude/skills/exercise-trend-report/`](.claude/skills/exercise-trend-report/SKILL.md) | Claude Code skill：依同一套資料規則修改或逐年更新這份簡報與逐字稿 |
+
+資料來源為體育署（現運動部全民運動署）運動現況調查與 6 篇學術文獻，完整清單見 `PRD.md`。
