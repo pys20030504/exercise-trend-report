@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>規律運動趨勢資料</title>
+<meta name="claude:search" content="國人規律運動（7333）近十年趨勢的資料查詢網頁，分四頁：給體育處的一頁情報摘要（含本資料不能回答什麼）、附報告頁碼出處的十年趨勢資料表、依性別年齡職業的分群趨勢圖、資料字典。像一份政府統計資料站或簡報附錄。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#13171c);--paper:light-dark(#FBFAF7,#1b2128);--ink:light-dark(#1C2633,#e8e6e1);--muted:light-dark(#5F6875,#a3abb5);--rule:light-dark(#D3CCBE,#343c46);--blue:light-dark(#2B5F9E,#82abdd);--orange:light-dark(#B85A18,#e8904f);--soft:light-dark(#e2eaf4,#22324a);--warn:light-dark(#f4e6da,#3a2a1e);--band:light-dark(#18212D,#0c1015);--on-band:#F2EFE8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+h1,h2{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:clamp(22px,3vw,28px);margin-bottom:.4rem}
+h3{font-size:17px;margin:0 0 .3rem}
+p{margin:0 0 .7rem}a{color:var(--blue)}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--on-band)}
+header .in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;padding-block:18px 14px}
+header .t{font-weight:700;font-size:18px}header .m{font-size:13px;color:#b9c4d2}
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #2c3746}
+nav .in{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#d6dde6;text-decoration:none;padding:12px 14px;font-size:15px;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:#fff;border-bottom-color:#8FB4E3;font-weight:700}
+nav a:focus-visible{outline:2px solid #8FB4E3;outline-offset:-2px}
+main{padding-block:28px 56px}
+section.view{display:none}section.view.on{display:block}
+.lead{font-size:18px;max-width:70ch;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin-bottom:28px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:30px;line-height:1.15;color:var(--blue);font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.cap{font-size:13px;color:var(--muted);margin:.4rem 0 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+ol.find{margin:0;padding-left:1.3em}ol.find li{margin-bottom:.6rem}
+.no{background:var(--warn);border-radius:12px;padding:18px 20px;border-left:6px solid var(--orange)}
+.no ul{margin:.3rem 0 0;padding-left:1.2em}.no li{margin-bottom:.45rem}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.t-data{background:var(--soft);color:var(--blue)}.t-off{background:var(--warn);color:var(--orange)}
+table{border-collapse:collapse;width:100%;background:var(--paper);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:right;vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:700;background:var(--bg)}
+td:first-child,th:first-child,td.l,th.l{text-align:left}
+td.src{font-size:13px;color:var(--muted);text-align:left}
+tr.hl td{background:var(--soft)}
+.bar-row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em;align-items:center;gap:8px;margin:5px 0;font-size:14px}
+.bar-row i{display:block;height:18px;border-radius:3px;background:var(--blue)}
+.bar-row i.o{background:var(--orange)}.bar-row i.g{background:var(--muted);opacity:.45}
+.bar-row b{font-variant-numeric:tabular-nums}
+svg{display:block;width:100%}
+svg text{font-family:inherit;fill:var(--ink)}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--blue);background:var(--paper);color:var(--blue);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stack td.l{font-weight:700}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-block:16px 32px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.kpi b{font-size:26px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="in"><span class="t">國人規律運動趨勢資料｜民國 103–114 年</span><span class="m">整理時間 2026 年 11 月　資料來源：體育署運動現況調查、114 年官方新聞稿、學術文獻</span></div></header>
+<nav aria-label="頁面"><div class="in">
+<a href="#summary">一頁情報摘要</a><a href="#table">十年趨勢資料表</a><a href="#charts">分群趨勢圖</a><a href="#dictionary">資料字典</a>
+</div></nav>
+<main class="in">
+
+<section class="view" id="v-summary">
+<div class="hero">
+<div>
+<h1>規律運動人口十年增 2.2 個百分點，40–44 歲最低</h1>
+<p class="lead" style="margin-top:12px">給體育處的現況摘要：近十年 7333 規律運動人口緩步上升，年齡落差遠大於性別落差，疫情那兩年沒有造成長期下降。</p>
+<div class="kpis">
+<div class="kpi"><b>35.6%</b><span>114 年規律運動人口（新聞稿）</span></div>
+<div class="kpi"><b>+2.2</b><span>個百分點，104 → 114 年</span></div>
+<div class="kpi"><b>20.6%</b><span>113 年最低：40–44 歲</span></div>
+<div class="kpi"><b>3.0–7.2</b><span>106–113 年男女差距（百分點）</span></div>
+</div>
+</div>
+<div class="card">
+<h3>7333 規律運動人口比例，103–114 年</h3>
+<svg id="c-all" role="img" aria-label="103 至 114 年 7333 規律運動人口比例折線圖"></svg>
+<p class="cap">縱軸自 32% 起。橘點：109 年（疫情期間）。空心點：114 年數字取自官方新聞稿。出處：113 年結案報告 圖 2-8（p. 28）；114 年新聞稿。</p>
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h2>四個結論</h2>
+<span class="tag t-data">官方數據</span>
+<ol class="find">
+<li><b>十年趨勢：</b>104 年 33.4% → 114 年 35.6%，約增 2.2 個百分點。官方新聞稿稱「近五年持續成長，近十年最高」。</li>
+<li><b>年齡落差最大：</b>113 年 65–69 歲 61.2%、40–44 歲 20.6%，相差 40.6 個百分點；30–59 歲只有 20%–26%。</li>
+<li><b>性別落差：</b>男性一直高於女性，差距 3.0–7.2 個百分點（110 年最小、112 年最大）。112 年女性 30–34、35–39 歲都只有 16.4%。</li>
+<li><b>疫情前後：</b>108 年 33.6% → 109 年 33.0% → 110 年 33.9%，隨即回升。在家運動 109 年 9.0% → 110 年 15.3%。</li>
+</ol>
+<h3 style="margin-top:14px">官方怎麼解釋</h3>
+<span class="tag t-off">官方說法・未經研究檢驗</span>
+<ul style="margin:0;padding-left:1.2em;font-size:15px">
+<li>114 年新聞稿：「全民運動計畫的推行，使得規律運動人口比例有所突破」。</li>
+<li>中央社報導：政務次長鄭世忠指出，近 10 年室內運動增加最多，應與國民運動中心陸續落成有很大關係。</li>
+<li>110 年成果簡報：「疫情使民眾更關注身體健康」。</li>
+</ul>
+</div>
+<div class="no">
+<h2>本資料不能回答什麼</h2>
+<ul>
+<li><b>疫情對哪個年齡層衝擊最大</b>：109–111 年各年齡層的官方數字沒有找到。</li>
+<li><b>上升或回升的原因</b>：這是年度比較，不能證明因果；官方的解釋都未經研究檢驗。</li>
+<li><b>政策成效</b>：「運動 i 臺灣」等政策幾乎沒有學術評估（本次未系統搜尋）。</li>
+<li><b>各縣市、城鄉的情況</b>：本資料是全國數字，不做縣市分析；也沒有找到分城鄉的長期趨勢研究。</li>
+<li><b>分年齡、分性別的長期變化</b>：年齡層只有 113 年單年；沒有找到分年齡、分性別的長期趨勢分析。</li>
+<li><b>114 年男女規律運動比例</b>：114 年新聞稿沒有提供。</li>
+<li><b>和其他定義或研究直接比較</b>：7333 與每週 150 分鐘中強度、7330、7100 等定義不能直接比較；疫情研究是網路便利樣本，不能代表全國。</li>
+<li><b>該採取什麼推廣策略</b>：本資料只描述現況，不提策略或政策建議。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-table">
+<div class="row"><div><h2>十年趨勢資料表</h2><p class="cap" style="margin:0">7333 規律運動人口比例（%）。差距＝男減女，為官方數字直接相減（百分點）。數字照原文，不四捨五入。</p></div>
+<button class="btn" id="copy" type="button">複製成 CSV</button></div>
+<table class="stack" id="t-main"><thead><tr><th>年度（民國）</th><th>整體</th><th>男</th><th>女</th><th>差距</th><th class="l">出處</th></tr></thead><tbody></tbody></table>
+<p class="cap">「—」：該年度沒有這項數字，或本次整理未摘錄。107 年男女數值未摘錄，差距 6.3 取自圖 3-1 的標示，原始數值請查 113 年結案報告 圖 3-1（p. 84）。</p>
+<h3 style="margin-top:24px">同一份報告的三種定義，104 年與 113 年</h3>
+<table class="stack" id="t-def"><thead><tr><th>定義</th><th>104 年</th><th>113 年</th><th class="l">出處</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="view" id="v-charts">
+<h2>分群趨勢圖</h2>
+<p class="lead">依性別、年齡、職業與運動強度分群。每張圖下方標出處。</p>
+<div class="grid2">
+<div class="card">
+<h3>男性一直高於女性，差距 3.0–7.2 個百分點</h3>
+<svg id="c-sex" role="img" aria-label="106 至 113 年男女 7333 規律運動比例折線圖"></svg>
+<p class="cap">縱軸自 30% 起；107 年男女數值未摘錄，該年留空。出處：113 年結案報告 圖 3-1（p. 84）；110 年由 110 年成果發表簡報 p. 7。</p>
+</div>
+<div class="card">
+<h3>113 年各年齡層：兩頭高、中間低</h3>
+<div id="c-age"></div>
+<p class="cap">橘色＝30–59 歲。出處：113 年結案報告 圖 2-11（p. 33）。另：112 年女性 30–34、35–39 歲均為 16.4%，男性最低 40–44 歲 21.2%（112 年結案報告 表 3-28，p. 87）。</p>
+</div>
+<div class="card">
+<h3>113 年職業別：退休者最高</h3>
+<div id="c-job"></div>
+<p class="cap">出處：113 年結案報告 圖 2-12（p. 33）。</p>
+</div>
+<div class="card">
+<h3>7333 上升，7330 與 7100 下降（104 → 113 年）</h3>
+<div id="c-def"></div>
+<p class="cap">淺色＝104 年，深色＝113 年。7330 不要求運動強度；7100 為每週運動 1 次。出處：113 年結案報告 圖 2-8（p. 28）。</p>
+</div>
+<div class="card">
+<h3>114 年運動時會喘會流汗：女性增幅較大</h3>
+<div id="c-int"></div>
+<p class="cap">括號內為較 105 年增加幅度，照新聞稿原文。新聞稿沒有男女規律運動比例。出處：114 年官方新聞稿（2025-12-22）。</p>
+</div>
+<div class="card">
+<h3>疫情期間運動型態：在家運動增加</h3>
+<div id="c-covid"></div>
+<p class="cap">110 年在家運動：女性 18.8%、男性 11.8%。出處：110 年成果發表簡報 p. 6、p. 8。</p>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-dictionary">
+<h2>資料字典</h2>
+<p class="lead">本網頁每個名詞、欄位與來源代號的意思。</p>
+<table class="stack" id="t-dict"><thead><tr><th class="l">名詞或欄位</th><th class="l">意思</th><th class="l">單位</th><th class="l">出處或注意</th></tr></thead><tbody></tbody></table>
+<h3 style="margin-top:24px">資料來源</h3>
+<table class="stack"><thead><tr><th class="l">代號</th><th class="l">來源</th></tr></thead><tbody>
+<tr><td class="l">113 年結案報告</td><td class="l">體育署《113 年運動現況調查》結案報告</td></tr>
+<tr><td class="l">112 年結案報告</td><td class="l">體育署《112 年運動現況調查》結案報告</td></tr>
+<tr><td class="l">110 年成果簡報</td><td class="l">體育署《110 年運動現況調查》成果發表簡報</td></tr>
+<tr><td class="l">114 年新聞稿</td><td class="l">運動部全民運動署（2025-12-22）<a href="https://www.sa.gov.tw/News_Content/362/20136">114 年運動現況調查成果新聞稿</a></td></tr>
+<tr><td class="l">中央社</td><td class="l"><a href="https://www.cna.com.tw/news/aspt/202512220198.aspx">中央社 2025-12-22 報導</a></td></tr>
+</tbody></table>
+<p class="cap">體育署 2025 年起為運動部全民運動署。學術文獻 6 篇的完整書目見 PRD 計劃書。</p>
+</section>
+</main>
+<footer><div class="in">每一個數字都取自上列來源，照原文呈現，不含來源以外的推論或建議。</div></footer>
+
+<script>
+{
+const R113='113 年結案報告', T=[
+ {y:98,a:'24.4',s:R113+' 圖 2-9（p. 31）'},
+ {y:103,a:'33.0',s:R113+' 圖 2-8（p. 28）'},
+ {y:104,a:'33.4',s:R113+' 圖 2-8（p. 28）'},
+ {y:105,a:'33.0',s:R113+' 圖 2-8（p. 28）'},
+ {y:106,a:'33.2',m:'35.6',f:'30.9',g:'4.7',s:R113+' 圖 2-8（p. 28）；男女 圖 3-1（p. 84）'},
+ {y:107,a:'33.5',g:'6.3',s:R113+' 圖 2-8（p. 28）；差距 圖 3-1（p. 84）'},
+ {y:108,a:'33.6',m:'36.5',f:'30.7',g:'5.8',s:R113+' 圖 2-8（p. 28）；男女 圖 3-1（p. 84）'},
+ {y:109,a:'33.0',m:'35.7',f:'30.4',g:'5.3',s:R113+' 圖 2-8（p. 28）；男女 圖 3-1（p. 84）',h:1},
+ {y:110,a:'33.9',m:'35.4',f:'32.4',g:'3.0',s:R113+' 圖 2-8（p. 28）；男女 110 年成果簡報 p. 7'},
+ {y:111,a:'34.0',m:'37.3',f:'30.8',g:'6.5',s:R113+' 圖 2-8（p. 28）；男女 圖 3-1（p. 84）'},
+ {y:112,a:'35.0',m:'38.7',f:'31.5',g:'7.2',s:R113+' 圖 2-8（p. 28）；男女 圖 3-1（p. 84）、112 年結案報告 表 3-6（p. 77）'},
+ {y:113,a:'35.3',m:'38.7',f:'32.0',g:'6.7',s:R113+' 圖 2-8（p. 28）；男女 圖 3-1（p. 84）'},
+ {y:114,a:'35.6',s:'114 年新聞稿（2025-12-22）；新聞稿未提供男女比例'}];
+const DEF=[['7333','33.4','35.3'],['7330','48.8','46.5'],['7100','80.2','78.3']];
+const AGE=[['13–17',47.5],['18–24',33.2],['25–29',28.5],['30–34',22.2],['35–39',21.4],['40–44',20.6],['45–49',23.3],['50–54',26.0],['55–59',26.0],['60–64',55.4],['65–69',61.2],['70 歲以上',57.7]];
+const DICT=[
+ ['7333 規律運動人口比例','每週運動 3 次以上、每次 30 分鐘以上、運動強度達會喘會流汗（心跳約 130 下），三個條件同時成立的人口比例','%','113 年結案報告 p. 27；調查每年採用的定義'],
+ ['7330','同一份報告中的另一種定義，不要求運動強度','%','113 年結案報告 圖 2-8（p. 28）'],
+ ['7100','每週運動 1 次','%','113 年結案報告 圖 2-8（p. 28）'],
+ ['年度','民國年，資料年度 103–114 年；98 年只作早期參考','—','103–113 年來自結案報告，114 年來自新聞稿'],
+ ['整體','全體受訪者的 7333 比例','%','表中 114 年為新聞稿數字'],
+ ['男、女','依性別的 7333 比例','%','106–113 年；114 年新聞稿未提供'],
+ ['差距','男性比例減女性比例，官方數字直接相減','百分點','不是百分比；不四捨五入'],
+ ['年齡層','113 年分 12 組，13–17 歲到 70 歲以上','歲','113 年結案報告 圖 2-11（p. 33）'],
+ ['職業別','退休、白領、藍領','%','113 年結案報告 圖 2-12（p. 33）'],
+ ['會喘會流汗比例','運動時會喘會流汗的比例，與 105 年比較','%','114 年新聞稿'],
+ ['在家運動','在家運動的比例','%','110 年成果簡報 p. 6'],
+ ['「增加 0.3%」','新聞稿原文寫法，指 113 年 35.3% 到 114 年 35.6%','—','照原文，不改寫成百分點'],
+ ['官方數據','體育署運動現況調查報告與官方新聞稿中的數字','—','標籤：官方數據'],
+ ['官方說法','官員或官方文件對原因的解釋','—','標籤：未經研究檢驗'],
+ ['學術文獻','論文作者的發現、結論與推測','—','使用的定義可能與 7333 不同，不能直接比較'],
+ ['每週 150 分鐘中強度','部分文獻使用的其他定義','—','不能與 7333 直接比較']];
+const $=s=>document.querySelector(s), d=v=>v||'—';
+$('#t-main tbody').innerHTML=T.map(r=>`<tr${r.h?' class="hl"':''}><td>${r.y}</td><td>${r.a}%</td><td>${r.m?r.m+'%':'—'}</td><td>${r.f?r.f+'%':'—'}</td><td>${d(r.g)}</td><td class="src">${r.s}</td></tr>`).join('');
+$('#t-def tbody').innerHTML=DEF.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}%</td><td>${r[2]}%</td><td class="src">${R113} 圖 2-8（p. 28）</td></tr>`).join('');
+$('#t-dict tbody').innerHTML=DICT.map(r=>`<tr><td class="l"><b>${r[0]}</b></td><td class="l">${r[1]}</td><td class="l">${r[2]}</td><td class="src">${r[3]}</td></tr>`).join('');
+
+const bars=(el,rows,max)=>{el.innerHTML=rows.map(([l,v,c,note])=>`<div class="bar-row"><span>${l}</span><i class="${c||''}" style="width:${v/max*100}%"></i><b>${v.toFixed(1)}%${note||''}</b></div>`).join('')};
+bars($('#c-age'),AGE.map(([l,v],i)=>[l,v,i>=3&&i<=8?'o':'']),61.2);
+bars($('#c-job'),[['退休',60.5],['白領',25.6],['藍領',23.3]],60.5);
+$('#c-def').innerHTML=DEF.map(r=>`<p style="margin:10px 0 2px;font-weight:700">${r[0]}　${r[1]}% → ${r[2]}%</p>`+[['104 年',+r[1],'g'],['113 年',+r[2],'']].map(([l,v,c])=>`<div class="bar-row"><span>${l}</span><i class="${c}" style="width:${v/80.2*100}%"></i><b>${v.toFixed(1)}%</b></div>`).join('')).join('');
+bars($('#c-int'),[['整體',49.5,'g','（+5.8%）'],['女性',44.8,'o','（+8.5%）'],['男性',54.4,'','（+3.0%）']],54.4);
+$('#c-int').querySelectorAll('.bar-row').forEach(r=>r.style.gridTemplateColumns='5.5em minmax(0,1fr) 8em');
+$('#c-covid').innerHTML=[['在家運動',9.0,15.3],['武藝、伸展、舞蹈類',14.7,18.6]].map(([n,a,b])=>`<p style="margin:10px 0 2px;font-weight:700">${n}　${a.toFixed(1)}% → ${b.toFixed(1)}%</p>`+[['109 年',a,'g'],['110 年',b,'']].map(([l,v,c])=>`<div class="bar-row"><span>${l}</span><i class="${c}" style="width:${v/18.6*100}%"></i><b>${v.toFixed(1)}%</b></div>`).join('')).join('');
+
+// line chart drawn at its own width; null values leave a gap
+const line=(svg,xs,ser,lo,hi)=>{const W=svg.clientWidth||600,H=W<480?230:270,L=40,Rr=W<480?40:52,Tp=22,B=30,X=i=>L+i*(W-L-Rr)/(xs.length-1),Y=v=>Tp+(hi-v)/(hi-lo)*(H-Tp-B);let o='';
+ for(let v=lo;v<=hi;v+=(hi-lo>5?2:1))o+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)" style="fill:var(--muted)">${v}%</text>`;
+ const step=W<480?2:1;xs.forEach((x,i)=>{if(i%step===0||i===xs.length-1)o+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" style="fill:var(--muted)">${x}</text>`});
+ for(const s of ser){let d='',pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i)+' '+Y(v);pen=true});o+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s.v.forEach((v,i)=>{if(v==null)return;const hol=s.hollow===i,c=s.hl===i?'var(--orange)':s.c;o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${s.hl===i?6:4.5}" fill="${hol?'var(--paper)':c}" stroke="${hol?s.c:'var(--paper)'}" stroke-width="2"><title>${xs[i]} 年：${v.toFixed(1)}%</title></circle>`;
+   if(s.lab.includes(i))o+=`<text x="${X(i)+(i===0?6:0)}" y="${Y(v)+(s.below&&s.below.includes(i)?20:-10)}" text-anchor="${i===0?'start':i===s.v.length-1?'end':'middle'}" font-size="13" font-weight="700">${v.toFixed(1)}%</text>`});
+  if(s.name){const i=s.v.length-1;o+=`<text x="${X(i)+10}" y="${Y(s.v[i])+4}" font-size="13" font-weight="700" style="fill:${s.c}">${s.name}</text>`}}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o};
+const yrs=T.filter(r=>r.y>=103), sx=T.filter(r=>r.y>=106&&r.y<=113);
+const drawAll=()=>line($('#c-all'),yrs.map(r=>r.y),[{v:yrs.map(r=>+r.a),c:'var(--blue)',lab:[1,6,11],below:[6],hl:6,hollow:11}],32,36);
+const drawSex=()=>line($('#c-sex'),sx.map(r=>r.y),[{name:'男',v:sx.map(r=>r.m?+r.m:null),c:'var(--blue)',lab:[0,4,6]},{name:'女',v:sx.map(r=>r.f?+r.f:null),c:'var(--orange)',lab:[0,4,6],below:[0,4,6]}],30,40);
+const ro=new ResizeObserver(()=>{drawAll();drawSex()});ro.observe($('#c-all'));ro.observe($('#c-sex'));
+
+$('#copy').addEventListener('click',async e=>{const csv=['年度,整體(%),男(%),女(%),差距(百分點),出處',...T.map(r=>[r.y,r.a,r.m||'',r.f||'',r.g||'','"'+r.s+'"'].join(','))].join('\n');
+ try{await navigator.clipboard.writeText(csv);e.target.textContent='已複製'}catch{e.target.textContent='無法複製，請選取表格'}setTimeout(()=>e.target.textContent='複製成 CSV',2000)});
+
+const views=['summary','table','charts','dictionary'];
+const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'summary';
+ views.forEach(n=>{$('#v-'+n).classList.toggle('on',n===v);const a=$(`nav a[href="#${n}"]`);n===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});drawAll();drawSex()};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}
+</script>
+</body></html>
